@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversario, Amor ❤️</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #c4e1ff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: #fff;
+    text-align: center;
+  }
+
+  .container {
+    max-width: 650px;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    margin-bottom: 0.6rem;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+    animation: bajar 1.2s ease forwards;
+  }
+
+  .subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    animation: subir 1.2s ease forwards;
+  }
+
+  .fecha {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    animation: aparecer 1.5s ease forwards;
+  }
+
+  /* Fotos */
+  .fotos {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+
+  .fotos img {
+    width: 300px;
+    max-width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: transform 0.6s ease, border-color 0.3s ease;
+    animation: aparecer 1.6s ease forwards;
+    cursor: pointer;
+  }
+
+  .fotos img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Clase que se activa al hacer clic: gira y cambia borde */
+  .fotos img.girar {
+    transform: rotate(360deg);
+    border-color: #ff6b9d;
+    box-shadow: 0 0 25px rgba(255, 107, 157, 0.7);
+  }
+
+  /* Botón sorpresa */
+  button {
+    background: linear-gradient(45deg, #ff6b9d, #c44dff);
+    border: none;
+    color: #fff;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 1rem;
+    animation: aparecer 2s ease forwards;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 22px rgba(196, 77, 255, 0.45);
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  /* Mensaje secreto del botón */
+  #mensaje-secreto {
+    display: none;
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 1.8rem;
+    border-radius: 24px;
+    backdrop-filter: blur(8px);
+    animation: aparecer 1s ease forwards;
+
+  }
+
+  /* Mensaje al hacer clic en imagen */
+  #mensaje-imagen {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.97);
+    color: #333;
+    padding: 2rem;
+    border-radius: 24px;
+    z-index: 100;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    backdrop-filter: blur(8px);
+    animation: aparecer 0.4s ease forwards;
+  }
+
+  #mensaje-imagen p {
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+
+  #cerrar-mensaje {
+    background: #ff6b9d;
+    border: none;
+    color: white;
+    padding: 0.6rem 1.4rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  #cerrar-mensaje:hover {
+    background: #c44dff;
+  }
+
+  /* Música */
+  .musica {
+    margin-top: 1.5rem;
+  }
+
+  .musica button {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(4px);
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    border-radius: 30px;
+  }
+
+  /* Corazones flotantes */
+  #corazones {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 1; overflow: hidden;
+  }
+
+  .corazon {
+    position: absolute; color: #ff4d6d; font-size: 2rem;
+    animation: flotar linear infinite;
+  }
+
+  @keyframes flotar {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Animaciones de entrada */
+  @keyframes bajar { from { opacity:0; transform:translateY(-40px);} to {opacity:1; transform:translateY(0);} }
+  @keyframes subir { from { opacity:0; transform:translateY(40px);} to {opacity:1; transform:translateY(0);} }
+  @keyframes aparecer { from { opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 1.9rem; }
+    .fotos img { max-width: 150px; height: 150px; }
+  }
+  .gif-volador {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  animation: volarGif linear infinite;
+}
+@keyframes volarGif {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+  <div id="corazones"></div>
+
+  <div class="container">
+    <h1 id="titulo">Feliz Aniversario, Amor</h1>
+    <p class="subtitle">Addy Y Gilber</p>
+    <p class="fecha">19 de diciembre de 2026</p>
+    <p class="frase">Nuestra fecha especial</p>
+
+    <div class="fotos">
+      <img src="https://drive.google.com/uc?export=view&id=1N52GDH2EoQRsKmh3VDP498I8n8v19eX5
+" alt="Foto 1">
+      <img src="imagen2.jpeg" alt="Foto 2">
+    </div>
+
+    <button id="boton-sorpresa">✨ Haz clic para mi sorpresa ✨</button>
+
+    <div id="mensaje-secreto">
+      <p>Cada día a tu lado es mi lugar favorito en el mundo. 💖</p>
+      <p>Gracias por hacer que esta vida sea más bonita. Te amo.</p>
+    </div>
+
+    <div class="musica">
+      <audio id="musica" src="cancion.mp3"></audio>
+      <button id="btn-musica">▶ Escuchar nuestra canción</button>
+    </div>
+  </div>
+
+  <!-- Ventana emergente al hacer clic en foto -->
+  <div id="mensaje-imagen">
+    <p id="texto-mensaje"></p>
+    <button id="cerrar-mensaje">Cerrar ✕</button>
+  </div>
+
+<script>
+  // 1. Corazones que caen solos
+  const corazones = document.getElementById('corazones');
+  const colores = ['#ff4d6d', '#ff6b9d', '#c44dff', '#ff8fab'];
+
+  function crearCorazon(){
+    const c=document.createElement('div');
+    c.className='corazon'; c.innerHTML='❤️';
+    c.style.left=Math.random()*100+'vw';
+    c.style.fontSize=(Math.random()*2+1)+'rem';
+    c.style.animationDuration=(Math.random()*3+2)+'s';
+    c.style.color=colores[Math.floor(Math.random()*colores.length)];
+    corazones.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+  setInterval(crearCorazon,350);
+
+  // 2. Botón sorpresa original
+  const btn=document.getElementById('boton-sorpresa');
+  const mensaje=document.getElementById('mensaje-secreto');
+  btn.addEventListener('click',()=>{
+    mensaje.style.display='block';
+    btn.style.display='none';
+    for(let i=0;i<25;i++) setTimeout(crearCorazon,i*80);
+  });
+
+  // 3. Música
+  const btnMusica=document.getElementById('btn-musica');
+  const audio=document.getElementById('musica');
+  btnMusica.addEventListener('click',()=>{
+    if(audio.paused){ audio.play(); btnMusica.textContent='⏸ Pausar música'; }
+    else { audio.pause(); btnMusica.textContent='▶ Escuchar nuestra canción'; }
+  });
+
+  // 4. NUEVO: Hacer clic en imagen -> gira y sale mensaje
+  const imagenes = document.querySelectorAll('.fotos img');
+  const msgBox = document.getElementById('mensaje-imagen');
+  const msgText = document.getElementById('texto-mensaje');
+  const cerrar = document.getElementById('cerrar-mensaje');
+
+  const mensajes = [
+    "¡Esta foto es mi favorita! 💖",
+   
+    "Te amo más cada día 💕"
+  ];
+
+  imagenes.forEach((img, index) => {
+    img.addEventListener('click', () => {
+      // Quitar rotación de todas y poner solo a la clickeada
+      imagenes.forEach(i => i.classList.remove('girar'));
+      img.classList.add('girar');
+
+      // Mostrar mensaje correspondiente
+      msgText.textContent = mensajes[index] || "¡Te amo!";
+      msgBox.style.display = 'block';
+    });
+  });
+
+  // Cerrar mensaje emergente
+  cerrar.addEventListener('click', () => {
+    msgBox.style.display = 'none';
+  });
+
+  // Cerrar si hace clic fuera del cuadro
+  window.addEventListener('click', (e) => {
+    if (e.target === msgBox) msgBox.style.display = 'none';
+  });
+  function crearGif(){
+  const g=document.createElement('img');
+  g.src='gif.gif';   // <-- pon aquí el nombre de tu GIF (ej: beso.gif)
+  g.className='gif-volador';
+  g.style.left=Math.random()*100+'vw';
+  g.style.top=Math.random()*100+'vh';
+  g.style.width=(Math.random()*80+40)+'px';
+  g.style.animationDuration=(Math.random()*3+2)+'s';
+  document.body.appendChild(g);
+  setTimeout(()=>g.remove(),5000);
+}
+setInterval(crearGif,2000);
+</script>
+
+</body>
